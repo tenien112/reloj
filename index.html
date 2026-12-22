@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Reloj</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.webmanifest">
@@ -102,6 +103,7 @@
     text-transform: uppercase;
     color: var(--muted);
   }
+  .pie { font-size: 0.7rem; line-height: 1.6; color: var(--muted); text-align: center; }
   .readout { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 </style>
 
@@ -124,9 +126,14 @@
     <div class="date" id="date"></div>
     <div class="zone" id="zone"></div>
   </div>
+  <footer class="pie">Reloj · by Lorenzo<br>© 2026 Lorenzo Moreno Villalba. Todos los derechos reservados.<br><span id="verPie"></span></footer>
 </main>
 
 <script>
+  // Cambiar APP_VERSION en cada actualización.
+  const APP_VERSION = "2026.12.22-1";
+  // Pie: versión y fecha de la última actualización (la fecha sale de APP_VERSION, no hay que tocarla aparte)
+  { const f = APP_VERSION.split("-")[0].split("."); document.getElementById("verPie").textContent = `Versión ${APP_VERSION} · Actualizada el ${f[2]}/${f[1]}/${f[0]}`; }
   const NS = "http://www.w3.org/2000/svg";
   const ticks = document.getElementById("ticks");
   for (let i = 0; i < 60; i++) {
